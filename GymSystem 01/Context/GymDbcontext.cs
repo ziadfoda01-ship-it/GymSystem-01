@@ -6,10 +6,10 @@ namespace GymSystem.Context
 {
     public class GymDbcontext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Server=ZIAD\\ZIAD;Database=GymG3;Trusted_Connection=True;TrustServerCertificate=True;");
-        }
+        public GymDbcontext(DbContextOptions<GymDbcontext> options):base(options)
+               {
+                   
+               }
         protected override void OnModelCreating(ModelBuilder modelBuilder)//Fluent API
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

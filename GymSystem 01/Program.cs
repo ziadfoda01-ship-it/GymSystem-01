@@ -1,3 +1,9 @@
+using GymSystem.Context;
+using GymSystem_01.Repositories;
+using GymSystem_01.Repositories.Class;
+using GymSystem_01.Repositories.Intarfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymSystem
 {
     public class Program
@@ -6,8 +12,16 @@ namespace GymSystem
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // Add services to the container.[DI]
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GymDbcontext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefultConnection"));
+            });
+            builder.Services.AddScoped<IPlanRepositories, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+
+
 
             var app = builder.Build();
 
