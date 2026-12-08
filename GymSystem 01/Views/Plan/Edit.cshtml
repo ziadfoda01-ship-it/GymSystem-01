@@ -1,0 +1,64 @@
+﻿@using GymSystem.Entities
+@using GymSystem_01.ViewModels.Plan
+@model PlanviewModels
+  
+
+
+
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit plan</h1>
+        <p class="page-sub">Changes apply to new memberships only.</p>
+    </div>
+</div>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="text text-danger "></div>
+    <input asp-for="Id" type="hidden" />
+
+    <div class="form-section">
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="input-r" readonly />
+                <div class="field-hint">Plan names can't be changed.</div>
+            </div>
+            <div class="field">
+                <label asp-for="Price"></label>
+                <div class="input-group-r">
+                    <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
+                    <span class="addon">EGP</span>
+                </div>
+                <span asp-validation-for="Price"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DurationeDays"></label>
+                <div class="input-group-r">
+                    <input asp-for="DurationeDays" type="number" class="input-r" />
+                    <span class="addon">days</span>
+                </div>
+                <span asp-validation-for="DurationeDays"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="4"></textarea>
+                <span asp-validation-for="Description"></span>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="IndexTest">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
+    </div>
+    <div asp-validation-summary="ModelOnly"></div>
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial"/> 
+}
+
+
